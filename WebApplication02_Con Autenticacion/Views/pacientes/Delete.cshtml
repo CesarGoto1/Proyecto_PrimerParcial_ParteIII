@@ -1,0 +1,37 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.pacientes
+
+@{
+    ViewBag.Title = "Eliminar Paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-trash3-fill text-danger"></i> Eliminar Paciente
+    </h2>
+
+    <h5 class="text-center mb-4 text-dark">¿Está seguro que desea eliminar este paciente?</h5>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #f8d7da, #f0b6b6); border-radius: 15px;">
+        <div class="card-body">
+            <h4 class="text-center mb-4"><strong>Datos del paciente</strong></h4>
+
+            <p><strong>Nombre:</strong> @Html.DisplayFor(m => m.Nombre)</p>
+            <p><strong>Cédula:</strong> @String.Format("{0:D10}", Model.Cedula)</p>
+            <p><strong>Edad:</strong> @Html.DisplayFor(m => m.Edad)</p>
+            <p><strong>Género:</strong> @Html.DisplayFor(m => m.Genero)</p>
+            <p><strong>Email:</strong> @Html.DisplayFor(m => m.AspNetUsers.Email)</p>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-danger px-4 me-2">
+                        <i class="bi bi-x-circle-fill"></i> Eliminar
+                    </button>
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-dark px-4" })
+                </div>
+            }
+        </div>
+    </div>
+</div>

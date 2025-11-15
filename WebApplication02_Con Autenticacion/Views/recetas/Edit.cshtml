@@ -1,0 +1,63 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.recetas
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-prescription2 text-primary"></i> Editar Receta
+    </h2>
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "editRecetaForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger", id = "validationSummary" })
+
+        @Html.HiddenFor(model => model.IdReceta)
+
+        <div class="form-panel">
+            <h4>Datos de la receta</h4>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdConsulta, "Consulta:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownListFor(model => model.IdConsulta, (SelectList)ViewBag.IdConsulta, "-- Seleccione una consulta --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdConsulta, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdMedicamento, "Medicamento:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownListFor(model => model.IdMedicamento, (SelectList)ViewBag.IdMedicamento, "-- Seleccione un medicamento --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdMedicamento, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Cantidad, "Cantidad:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.Cantidad, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Cantidad, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Save" class="btn btn-success" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="text-center" style="width:100%; margin-top:20px;">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-dark" })
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

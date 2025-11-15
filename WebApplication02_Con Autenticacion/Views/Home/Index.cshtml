@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+    <section class="row" aria-labelledby="aspnetTitle">
+        <h1 id="title">Proyecto VERIS - PARTE II</h1>
+        <p class="lead">Proyecto VERIS es una aplicación para la gestión de un centro médico: administra usuarios (médicos y pacientes), gestiona consultas, recetas y medicamentos, y aplica control de accesos por roles para proteger la información clínica.</p>
+        <br />
+        <p class="lead"> En la segunda parte se gestión las variables de sesión y filtros para controlar tres módulos: <strong>Pacientes, Médicos y Administrador</strong></strong></p>
+
+        <p class="lead">
+            En la interfaz de administración puedes crear registros de <strong>Médicos</strong> y <strong>Pacientes</strong>.
+            Al crear estos registros tienes dos flujos posibles:
+        </p>
+        <ul>
+            <li>Crear primero la cuenta de usuario y, al crear o editar el médico/paciente, asignarle la cuenta existente.</li>
+            <li>O bien crear el médico/paciente y, desde la misma pantalla, registrar o vincular una cuenta de usuario al registro.</li>
+        </ul>
+
+    </section>
+
+    <div class="row">
+        <section class="col-md-4" aria-labelledby="accessControlTitle">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 id="accessControlTitle" class="card-title">Control de accesos y roles</h5>
+                    <p class="card-text">
+                        El sistema aplica control por roles para proteger datos clínicos y administrativos.
+                        Los roles principales son <strong>Médico</strong>, <strong>Administrador (ADM)</strong> y <strong>Superadmin</strong>.
+                    </p>
+                    <ul>
+                        <li><strong>Médico:</strong> puede crear y editar registros de <em>Consultas</em> y <em>Recetas</em>; no está autorizado para eliminar consultas.</li>
+                        <li><strong>Administrador (ADM):</strong> puede realizar CRUD en la mayoría de las tablas, excepto en <em>Consultas</em> y <em>Recetas</em>.</li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="col-md-4" aria-labelledby="superadminTitle">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 id="superadminTitle" class="card-title">Superadmin y cuentas por defecto</h5>
+                    <p class="card-text">
+                        Se crea programáticamente un usuario <strong>SuperAdmin</strong> con acceso completo a todas las funcionalidades y módulos del proyecto.
+                        Además, el nombre de usuario del administrador por defecto es <strong>ADM</strong>.
+                    </p>
+                    <p class="card-text"><small class="text-muted">Estos usuarios y roles se inicializan en <code>Global.asax.cs</code> al arrancar la aplicación.</small></p>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="col-md-4" aria-labelledby="credentialsTitle">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 id="credentialsTitle" class="card-title">Credenciales por defecto</h5>
+                    <p class="card-text">
+                        Para facilitar pruebas y despliegues iniciales, la contraseña por defecto de los usuarios creados en este proyecto es:
+                        <strong>123</strong>.
+                        Se recomienda cambiar estas credenciales en entornos reales y aplicar políticas de contraseña más estrictas.
+                    </p>
+                    
+                    
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

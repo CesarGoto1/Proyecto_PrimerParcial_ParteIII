@@ -1,0 +1,30 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.consultas
+
+@{
+    ViewBag.Title = "Detalles de la Consulta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-info-circle-fill text-primary"></i> Detalles de la Consulta
+    </h2>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #d6f2ff, #b6e0f8); border-radius: 15px;">
+        <div class="card-body">
+            <h4 class="text-center mb-4"><strong>Información de la consulta</strong></h4>
+
+            <div class="mb-2"><strong>Fecha:</strong> @Html.DisplayFor(model => model.FechaConsulta)</div>
+            <div class="mb-2"><strong>Hora de inicio:</strong> @Html.DisplayFor(model => model.HI)</div>
+            <div class="mb-2"><strong>Hora de fin:</strong> @Html.DisplayFor(model => model.HF)</div>
+            <div class="mb-2"><strong>Diagnóstico:</strong> @Html.DisplayFor(model => model.Diagnostico)</div>
+            <div class="mb-2"><strong>Paciente:</strong> @Html.DisplayFor(model => model.pacientes.Nombre)</div>
+            <div class="mb-2"><strong>Médico:</strong> @Html.DisplayFor(model => model.medicos.Nombre)</div>
+
+            <div class="text-center mt-4">
+                @Html.ActionLink("Editar", "Edit", new { id = Model.IdConsulta }, new { @class = "btn btn-primary px-4 me-2", @role = "button" })
+                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-dark px-4", @role = "button" })
+            </div>
+        </div>
+    </div>
+</div>

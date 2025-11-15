@@ -1,0 +1,47 @@
+﻿@using Microsoft.AspNet.Identity
+@using WebApplication02_Con_Autenticacion.Models
+@using System.Web
+
+@if (Request.IsAuthenticated)
+{
+    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <ul class="navbar-nav navbar-right">
+            @{
+                // Preferir claims/claims principal para decidir roles en lugar de depender exclusivamente de Session
+                var displayName = User.Identity.GetUserName() ?? (HttpContext.Current.Session["UserName"] as string) ?? "Usuario";
+
+                // Comprobar roles con User.IsInRole (rápido) y sincronizar flags en sesión
+                bool isMedico = User.IsInRole("Medico");
+                bool isPaciente = User.IsInRole("Paciente");
+                bool isAdministrador = User.IsInRole("Administrador");
+                bool isSuperadmin = User.IsInRole("Superadmin");
+
+                try
+                {
+                    HttpContext.Current.Session["IsMedico"] = isMedico;
+                    HttpContext.Current.Session["IsPaciente"] = isPaciente;
+                    HttpContext.Current.Session["IsAdministrador"] = isAdministrador;
+                    HttpContext.Current.Session["IsSuperadmin"] = isSuperadmin;
+                }
+                catch
+                {
+                    // Si Session no está disponible, seguir sin guardar
+                }
+            }
+            <li class="nav-item">
+                @Html.ActionLink("Hola " + displayName + "!", "Index", "Manage", routeValues: null, htmlAttributes: new { title = "Manage", @class = "nav-link" })
+            </li>
+            <li class="nav-item"><a class="nav-link" href="javascript:document.getElementById('logoutForm').submit()">Cerrar sesión</a></li>
+        </ul>
+    }
+}
+else
+{
+    <ul class="navbar-nav navbar-right">
+        <li class="nav-item">@Html.ActionLink("Registrarse", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink", @class = "nav-link" })</li>
+        <li class="nav-item">@Html.ActionLink("Iniciar sesión", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink", @class = "nav-link" })</li>
+    </ul>
+}

@@ -1,0 +1,76 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.especialidades
+
+@{
+    ViewBag.Title = "Crear Especialidad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Encabezado con ícono y color -->
+<div class="text-center mb-4">
+    <h2 class="fw-bold text-success">
+        <i class="bi bi-bookmark-plus-fill"></i> Registrar Nueva Especialidad
+    </h2>
+    <p class="text-muted">Complete los datos necesarios para agregar una nueva especialidad médica.</p>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Especialidades</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-panel">
+            <h4>Datos de la especialidad</h4>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Descripcion, "Descripción:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingrese la descripción de la especialidad" } })
+                    @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Dias, "Días:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.Dias, new { htmlAttributes = new { @class = "form-control", placeholder = "Ejemplo: Lunes, Miércoles, Viernes" } })
+                    @Html.ValidationMessageFor(model => model.Dias, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Franja_HI, "Franja inicio:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.Franja_HI, new { @class = "form-control", type = "time" })
+                    @Html.ValidationMessageFor(model => model.Franja_HI, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Franja_HF, "Franja fin:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.Franja_HF, new { @class = "form-control", type = "time" })
+                    @Html.ValidationMessageFor(model => model.Franja_HF, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group text-center mt-4">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Crear" class="btn btn-success px-4 me-2" />
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-dark px-4" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="text-center" style="width:100%; margin-top:20px;">
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

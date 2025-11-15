@@ -1,0 +1,39 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.especialidades
+
+@{
+    ViewBag.Title = "Detalles de la Especialidad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-info-circle-fill text-primary"></i> Detalles de la Especialidad
+    </h2>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #d6f2ff, #b6e0f8); border-radius: 15px;">
+        <div class="card-body">
+            <h4 class="text-center mb-4"><strong>Información general</strong></h4>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-end fw-bold">Descripción:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Días:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Dias)</dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Franja inicio:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Franja_HI)</dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Franja fin:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Franja_HF)</dd>
+            </dl>
+
+            <div class="text-center mt-4">
+                @Html.ActionLink("Editar", "Edit", new { id = Model.IdEspecialidad }, new { @class = "btn btn-primary px-4 me-2" })
+                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-dark px-4" })
+            </div>
+        </div>
+    </div>
+</div>
+
+

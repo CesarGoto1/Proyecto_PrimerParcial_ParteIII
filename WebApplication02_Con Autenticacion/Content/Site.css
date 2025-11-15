@@ -1,0 +1,160 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* Navbar: animación de subrayado y override de text-decoration-underline */
+.navbar .nav-link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none !important; /* anula clases que fuerzan subrayado */
+    color: rgba(255,255,255,0.95);
+    transition: color .18s ease;
+    padding-bottom: 0.25rem;
+}
+
+    /* pseudo-elemento que será la línea animada */
+    .navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        height: 2px;
+        width: 0;
+        background: currentColor;
+        border-radius: 2px;
+        transition: left .18s ease, width .18s ease;
+    }
+
+    /* estado hover / focus (incluye teclado) */
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus,
+    .navbar .nav-link:focus-visible {
+        color: #ffffff;
+        outline: none;
+    }
+
+        .navbar .nav-link:hover::after,
+        .navbar .nav-link:focus::after,
+        .navbar .nav-link:focus-visible::after {
+            left: 0;
+            width: 100%;
+        }
+
+    /* opcional: estilo para el enlace activo */
+    .navbar .nav-link.active {
+        color: #fff;
+    }
+
+/* Panel de formulario centrado estilo tarjeta (anula max-width global de inputs) */
+.form-panel {
+    max-width: 480px;
+    margin: 2rem auto;
+    background: linear-gradient(135deg, rgba(130, 212, 226, 0.95) 0%, rgba(235,249,255,0.92) 100%);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(6,18,36,0.12);
+    border-left: 4px solid rgba(3,169,244,0.12);
+}
+
+    /* Anular la regla global de max-width para inputs dentro del panel */
+    .form-panel input.form-control,
+    .form-panel select.form-control,
+    .form-panel textarea.form-control {
+        max-width: none !important;
+        width: 100%;
+        height: 52px;
+        border-radius: 4px;
+        background: #fff;
+        border: 1px solid black;
+        margin-bottom: 1.25rem;
+        padding: .6rem 0.9rem;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+        transition: box-shadow .15s ease, transform .08s ease;
+    }
+
+/* Estilos generales para selects (soporte para form-select y form-control) */
+.form-select,
+select.form-select {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid black;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+    /* Asegurar visibilidad de la flecha: forzar eliminación del control nativo y usar SVG como fallback.
+   Aplica a selects con la clase select-arrow (usa DropDownListFor(..., new { @class = "form-control select-arrow" })) */
+    select.form-control.select-arrow,
+    select.form-select.select-arrow,
+    .form-control.select-arrow {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-repeat: no-repeat;
+        background-position: right .75rem center;
+        background-size: .9rem .9rem;
+        padding-right: 2.25rem; /* espacio para la flecha */
+        background-color: #fff;
+        border: 1px solid black;
+        border-radius: .25rem;
+    }
+
+    /* SVG fallback visible y escalable; color ajustable cambiando el fill (hex sin # es codificado) */
+    select.form-control.select-arrow,
+    select.form-select.select-arrow,
+    .form-control.select-arrow {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='%23343a40' d='M1 1l5 5 5-5z'/></svg>");
+        background-size: .8rem .8rem;
+    }
+
+/* En navegadores que aún muestran chevrons nativos en el interior, ocultar duplicados en WebKit
+   (no afectará a navegadores que ya usan nuestro SVG) */
+select::-ms-expand {
+    display: none; /* IE/Edge old */
+}
+
+/* foco accesible */
+.form-panel input.form-control:focus,
+.form-panel select.form-control:focus,
+.form-panel textarea.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(3,169,244,0.12);
+    transform: translateY(-1px);
+}
+
+/* Título y botón */
+.form-panel h4 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.form-panel .btn-block {
+    display: block;
+    width: 100%;
+    padding: .6rem 1rem;
+    border-radius: 4px;
+}

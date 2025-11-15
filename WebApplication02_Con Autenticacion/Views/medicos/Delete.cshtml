@@ -1,0 +1,53 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.medicos
+
+@{
+    ViewBag.Title = "Eliminar Médico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-trash3-fill text-danger"></i> Eliminar Médico
+    </h2>
+
+    <h5 class="text-center mb-4 text-dark">
+        ¿Está seguro que desea eliminar este registro?
+    </h5>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #f8d7da, #f0b6b6); border-radius: 15px;">
+        <div class="card-body">
+            <h4 class="text-center mb-4"><strong>Datos del médico</strong></h4>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-end fw-bold">Nombre:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Foto:</dt>
+                <dd class="col-sm-8 text-center">
+                    <div class="p-2">
+                        @Html.Partial("Foto_Medico", Model)
+                    </div>
+                </dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Email:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.AspNetUsers.Email)</dd>
+
+                <dt class="col-sm-4 text-end fw-bold">Especialidad:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.especialidades.Descripcion)</dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-danger px-4 me-2">
+                        <i class="bi bi-x-circle-fill"></i> Eliminar
+                    </button>
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-dark px-4" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,161 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.medicos
+
+@{
+    ViewBag.Title = "Crear Médico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Encabezado con ícono y color -->
+<div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">
+        <i class="bi bi-person-badge-fill"></i> Registrar Nuevo Médico
+    </h2>
+    <p class="text-muted">Complete los datos necesarios para registrar un nuevo médico en el sistema.</p>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Médicos</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-panel">
+            <h4>Datos del médico</h4>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre, "Nombre:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div>
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdEspecialidad, "Especialidad:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div>
+                    @Html.DropDownListFor(model => model.IdEspecialidad, (SelectList)ViewBag.IdEspecialidad, "-- Seleccione --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdEspecialidad, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Foto, "Foto:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div>
+                    @Html.EditorFor(model => model.Foto, new { htmlAttributes = new { @class = "form-control", placeholder = "URL o ruta de la imagen (opcional)" } })
+                    @Html.ValidationMessageFor(model => model.Foto, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <h4>Usuario asociado</h4>
+
+            <div class="form-group">
+                <label class="control-label">Acción:</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="userChoice" id="choiceExisting" value="existing" checked />
+                        <label class="form-check-label" for="choiceExisting">Asociar a usuario existente</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="userChoice" id="choiceNew" value="new" />
+                        <label class="form-check-label" for="choiceNew">Registrar usuario nuevo</label>
+                    </div>
+                    <br />
+                    <small class="form-text text-muted">Elija una opción para mostrar el formulario correspondiente.</small>
+                </div>
+            </div>
+
+            <div id="existingUserPanel" class="mt-3">
+                <div class="form-group">
+                    <label class="control-label">Usuario existente:</label>
+                    <div>
+                        @Html.DropDownList("selectedUserId", (SelectList)ViewBag.AvailableUsers, "-- Seleccione un usuario existente --", new { @class = "form-control select-arrow" })
+                        <small class="form-text text-muted">Si selecciona uno, se asignará ese usuario al médico.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="newUserPanel" class="mt-3" style="display:none;">
+                <div class="form-group">
+                    <label class="control-label">Nombre de usuario (nuevo):</label>
+                    <div>
+                        <input type="text" name="newUserName" class="form-control" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Email (nuevo):</label>
+                    <div>
+                        <input type="email" name="newUserEmail" class="form-control" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Contraseña (nuevo):</label>
+                    <div>
+                        <input type="password" name="newUserPassword" class="form-control" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-offset-2">
+                        <small class="form-text text-muted">Si selecciona "Registrar usuario nuevo", se crearán estas credenciales y se asociarán al médico.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Crear" class="btn btn-success" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="text-center" style="width:100%; margin-top:20px;">
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-dark" })
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<div class="text-center" style="width:100%; margin-top:20px;">
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-dark" })
+</div>
+
+<script type="text/javascript">
+    (function () {
+        function setPanels() {
+            var choice = document.querySelector('input[name="userChoice"]:checked').value;
+            var existingPanel = document.getElementById("existingUserPanel");
+            var newPanel = document.getElementById("newUserPanel");
+
+            if (choice === "existing") {
+                existingPanel.style.display = "";
+                newPanel.style.display = "none";
+                // habilitar/deshabilitar inputs
+                var newInputs = newPanel.querySelectorAll("input");
+                newInputs.forEach(function (i) { i.disabled = true; });
+                // enable select
+                var sel = existingPanel.querySelector("select[name='selectedUserId']");
+                if (sel) sel.disabled = false;
+            } else {
+                existingPanel.style.display = "none";
+                newPanel.style.display = "";
+                var newInputs = newPanel.querySelectorAll("input");
+                newInputs.forEach(function (i) { i.disabled = false; });
+                var sel = existingPanel.querySelector("select[name='selectedUserId']");
+                if (sel) sel.disabled = true;
+            }
+        }
+
+        // asignar manejadores
+        var radios = document.querySelectorAll('input[name="userChoice"]');
+        radios.forEach(function (r) {
+            r.addEventListener("change", setPanels);
+        });
+
+        // estado inicial
+        document.addEventListener("DOMContentLoaded", setPanels);
+    })();</script>

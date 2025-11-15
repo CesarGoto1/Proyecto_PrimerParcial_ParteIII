@@ -1,0 +1,180 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.pacientes
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-person-fill text-primary"></i> Editar Paciente
+    </h2>
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "editPacienteForm" }))
+            {
+                @Html.AntiForgeryToken()
+
+
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger", id = "validationSummary" })
+
+                    @Html.HiddenFor(model => model.IdPaciente)
+                    @Html.HiddenFor(model => model.IdUsuario)
+
+                    <div class="form-panel">
+                        <h4>Datos del paciente</h4>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Nombre, "Nombre:", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Cedula como texto editable + hidden para el int -->
+                        <div class="form-group">
+                            @Html.Label("Cedula", "Cédula:", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @{
+                                    var cedulaStr = Model.Cedula.ToString();
+                                    if (cedulaStr.Length == 9)
+                                    {
+                                        cedulaStr = "0" + cedulaStr;
+                                    }
+                                }
+                                <input type="text" name="cedulaString" id="CedulaField" class="form-control" maxlength="10" value="@cedulaStr" />
+                                @Html.HiddenFor(m => m.Cedula, new { id = "CedulaHidden" })
+                                @Html.ValidationMessage("Cedula", "", new { @class = "text-danger", id = "CedulaValidationMessage" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Edad, "Edad:", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.EditorFor(model => model.Edad, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Edad, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Genero, "Género:", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.DropDownListFor(model => model.Genero, (SelectList)ViewBag.Generos, new { @class = "form-control select-arrow" })
+                                @Html.ValidationMessageFor(model => model.Genero, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Estatura, "Estatura:", htmlAttributes: new { @class = "control-label}" })
+                            <div>
+                                @Html.EditorFor(model => model.Estatura, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Estatura, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Peso, "Peso:", htmlAttributes: new { @class = "control-label}" })
+                            <div>
+                                @Html.EditorFor(model => model.Peso, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Peso, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Foto, "Foto:", htmlAttributes: new { @class = "control-label}" })
+                            <div>
+                                @Html.EditorFor(model => model.Foto, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Foto, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group text-center">
+                            <div class="col-md-offset-2">
+                                <input type="submit" value="Save" class="btn btn-success" />
+                            </div>
+                        </div>
+                    </div>
+            }
+        </div>
+
+
+    <div class="text-center" style="width:100%; margin-top:20px;">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-dark" })
+    </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        (function () {
+            function ensureLeadingZero(clean) {
+                return (clean.length === 9) ? '0' + clean : clean;
+            }
+
+            function validarCedulaJS(cedula) {
+                if (!cedula) return false;
+                var clean = cedula.toString().replace(/\D/g, '');
+                if (clean.length !== 10 || isNaN(clean)) {
+                    return false;
+                }
+                var sum = 0;
+                for (var i = 0; i < 9; i++) {
+                    var digit = parseInt(clean.charAt(i), 10);
+                    if (i % 2 === 0) {
+                        var multiplied = digit * 2;
+                        sum += (multiplied > 9) ? multiplied - 9 : multiplied;
+                    } else {
+                        sum += digit;
+                    }
+                }
+                var lastDigit = parseInt(clean.charAt(9), 10);
+                var modulo = sum % 10;
+                return (modulo === 0 && lastDigit === 0) || (10 - modulo === lastDigit);
+            }
+
+            function aplicarLeadingZeroEnCampo(input) {
+                if (!input) return;
+                var raw = input.value || '';
+                var clean = raw.replace(/\D/g, '');
+                if (clean.length === 9) {
+                    input.value = '0' + clean;
+                } else {
+                    input.value = clean;
+                }
+            }
+
+            function prepararHiddenCedula(form) {
+                var cedulaInput = document.getElementById('CedulaField');
+                var cedulaHidden = document.getElementById('CedulaHidden');
+                if (!cedulaInput || !cedulaHidden) return true;
+                var clean = (cedulaInput.value || '').toString().replace(/\D/g, '');
+                if (clean.length === 9) clean = ensureLeadingZero(clean);
+                if (!validarCedulaJS(clean)) {
+                    var summary = document.getElementById('validationSummary');
+                    if (summary) summary.innerHTML = '<ul class="text-danger"><li>Cédula inválida.</li></ul>';
+                    cedulaInput.focus();
+                    return false;
+                }
+                var asInt = parseInt(clean, 10);
+                if (isNaN(asInt)) {
+                    var summary2 = document.getElementById('validationSummary');
+                    if (summary2) summary2.innerHTML = '<ul class="text-danger"><li>Cédula demasiado grande para almacenarse.</li></ul>';
+                    return false;
+                }
+                cedulaHidden.value = asInt;
+                return true;
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var cedulaInput = document.getElementById('CedulaField');
+                if (cedulaInput) {
+                    cedulaInput.addEventListener('blur', function () { aplicarLeadingZeroEnCampo(cedulaInput); });
+                }
+
+                var form = document.getElementById('editPacienteForm') || document.querySelector('form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        if (!prepararHiddenCedula(form)) e.preventDefault();
+                    });
+                }
+            });
+        })();</script>
+}

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<WebApplication02_Con_Autenticacion.Models.recetas>
+
+@{
+    ViewBag.Title = "Recetas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-clipboard2-pulse text-danger"></i> Lista de Recetas
+    </h2>
+
+    <div class="text-end mb-3">
+        <a href="@Url.Action("Create")" class="btn btn-success">
+            <i class="bi bi-plus-circle-fill"></i> Crear nuevo
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #d6f2ff, #b6e0f8); border-radius: 15px;">
+        <div class="card-body">
+            <table id="tablaRecetas" class="table table-striped table-bordered align-middle mb-0">
+                <thead>
+                    <tr class="table-primary text-center align-middle">
+                        <th>@Html.DisplayNameFor(model => model.Cantidad)</th>
+                        <th>@Html.DisplayNameFor(model => model.consultas.Diagnostico)</th>
+                        <th>Medicamento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Cantidad)</td>
+                            <td>@Html.DisplayFor(modelItem => item.consultas.Diagnostico)</td>
+                            <td>@Html.DisplayFor(modelItem => item.medicamentos.Nombre)</td>
+                            <td class="text-center">
+                                <a href="@Url.Action("Edit", new { id = item.IdReceta })" class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a href="@Url.Action("Details", new { id = item.IdReceta })" class="btn btn-sm btn-outline-info me-1" title="Detalles">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a href="@Url.Action("Delete", new { id = item.IdReceta })" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#tablaRecetas').DataTable({
+                language: { url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" },
+                pageLength: 5,
+                lengthMenu: [5, 10, 20, 100],
+                order: [],
+                responsive: true,
+                columnDefs: [
+                    { targets: -1, orderable: false }
+                ]
+            });
+        });
+    </script>
+}

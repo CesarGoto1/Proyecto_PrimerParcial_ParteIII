@@ -1,0 +1,27 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.medicamentos
+
+@{
+    ViewBag.Title = "Detalles del Medicamento";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-capsule-pill text-info"></i> Detalles del Medicamento
+    </h2>
+
+    <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #d6f2ff, #b6e0f8); border-radius: 15px;">
+        <div class="card-body">
+            <h4 class="text-center mb-4"><strong>Datos del medicamento</strong></h4>
+
+            <p><strong>Nombre:</strong> @Html.DisplayFor(m => m.Nombre)</p>
+            <p><strong>Tipo:</strong> @Html.DisplayFor(m => m.Tipo)</p>
+
+
+            <div class="text-center mt-4">
+                @Html.ActionLink("Editar", "Edit", new { id = Model.IdMedicamento }, new { @class = "btn btn-primary px-4 me-2" })
+                @Html.ActionLink("Volver", "Index", null, new { @class = "btn btn-dark px-4" })
+            </div>
+        </div>
+    </div>
+</div>

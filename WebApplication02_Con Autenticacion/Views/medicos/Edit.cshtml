@@ -1,0 +1,60 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.medicos
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-person-badge-fill text-primary"></i> Editar Médico
+    </h2>
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "editMedicoForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger", id = "validationSummary" })
+
+        @Html.HiddenFor(model => model.IdMedico)
+        @Html.HiddenFor(model => model.IdUsuario)
+
+        <div class="form-panel">
+            <h4>Datos del médico</h4>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre, "Nombre:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdEspecialidad, "Especialidad:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownListFor(model => model.IdEspecialidad, (SelectList)ViewBag.IdEspecialidad, "-- Seleccione una especialidad --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdEspecialidad, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Foto, "Foto:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.Foto, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Foto, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Save" class="btn btn-success" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="text-center" style="width:100%; margin-top:20px;">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-dark" })
+    </div>
+</div>
