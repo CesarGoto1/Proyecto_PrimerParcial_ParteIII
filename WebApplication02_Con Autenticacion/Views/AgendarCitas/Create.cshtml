@@ -1,0 +1,188 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.consultas
+
+@{
+    ViewBag.Title = "Agendar Cita Médica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold text-success">
+        <i class="bi bi-calendar-plus-fill"></i> Agendar Nueva Cita Médica
+    </h2>
+    <p class="text-muted">Complete los datos necesarios para agendar una nueva cita médica.</p>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Datos de la Cita</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-panel">
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdMedico, "Médico:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownList("IdMedico", (SelectList)ViewBag.IdMedico, "-- Seleccione un médico --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdMedico, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdPaciente, "Paciente:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownList("IdPaciente", (SelectList)ViewBag.IdPaciente, "-- Seleccione un paciente --", new { @class = "form-control select-arrow" })
+                    @Html.ValidationMessageFor(model => model.IdPaciente, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaConsulta, "Fecha de Consulta:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.FechaConsulta, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", min = "2000-01-01", max = "2030-12-31" })
+                    @Html.ValidationMessageFor(model => model.FechaConsulta, "", new { @class = "text-danger" })
+                    <small class="form-text text-muted">
+                        <i class="bi bi-info-circle"></i> Solo de lunes a viernes. Años: 2000-2030
+                    </small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.HI, "Hora de Inicio:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.HI, new { @class = "form-control", type = "time", min = "08:00", max = "17:00" })
+                    @Html.ValidationMessageFor(model => model.HI, "", new { @class = "text-danger" })
+                    <small class="form-text text-muted">
+                        <i class="bi bi-sunrise"></i> Matutino: 08:00-11:00 | <i class="bi bi-sunset"></i> Vespertino: 12:00-17:00
+                    </small>
+                    <div class="alert alert-info alert-sm mt-2 py-1 px-2">
+                        <small><strong>Nota:</strong> La hora de fin se calculará automáticamente (@WebApplication02_Con_Autenticacion.Models.consultas.DURACION_CITA_HORAS hora después)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Diagnostico, "Motivo de Consulta:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextAreaFor(model => model.Diagnostico, 4, 60, new { @class = "form-control", placeholder = "Describa brevemente el motivo de la consulta...", maxlength = "500" })
+                    @Html.ValidationMessageFor(model => model.Diagnostico, "", new { @class = "text-danger" })
+                    <small class="form-text text-muted">Máximo 500 caracteres</small>
+                </div>
+            </div>
+
+            <div class="form-group text-center mt-4">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Agendar Cita" class="btn btn-success px-4 me-2" />
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-dark px-4" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="alert alert-info mt-4">
+    <h5><i class="bi bi-info-circle-fill"></i> Reglas del Sistema de Citas Médicas</h5>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="mb-0">
+                <li><strong>Duración:</strong> Cada cita tiene una duración fija de @WebApplication02_Con_Autenticacion.Models.consultas.DURACION_CITA_HORAS hora</li>
+                <li><strong>Horario Matutino:</strong> 8:00 AM - 12:00 PM (ininterrumpido)</li>
+                <li><strong>Horario Vespertino:</strong> 12:00 PM - 6:00 PM (ininterrumpido)</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul class="mb-0">
+                <li><strong>Días laborables:</strong> Lunes a Viernes (NO sábados ni domingos)</li>
+                <li><strong>Turnos por semana:</strong> Sistema basado en 52 semanas anuales (ISO 8601)</li>
+                <li><strong>Restricción:</strong> No se pueden agendar dos citas con el mismo médico a la misma hora</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="text-center" style="width:100%; margin-top:20px;">
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</div>
+
+<!-- Modal para validación de fecha -->
+<div class="modal fade" id="modalFechaInvalida" tabindex="-1" aria-labelledby="modalFechaInvalidaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalFechaInvalidaLabel">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Fecha no permitida
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    <i class="bi bi-calendar-x"></i> No se puede agendar citas los <strong>sábados ni domingos</strong>.
+                    Por favor, seleccione un día laborable (<strong>lunes a viernes</strong>).
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para validación de horario -->
+<div class="modal fade" id="modalHorarioInvalido" tabindex="-1" aria-labelledby="modalHorarioInvalidoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalHorarioInvalidoLabel">
+                    <i class="bi bi-clock-history"></i> Horario fuera de rango
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Por favor, seleccione un horario dentro de las franjas permitidas:</p>
+                <ul class="mb-0">
+                    <li><i class="bi bi-sunrise"></i> <strong>Matutino:</strong> 08:00 - 11:00</li>
+                    <li><i class="bi bi-sunset"></i> <strong>Vespertino:</strong> 12:00 - 17:00</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            // Validación de fecha (no permitir sábados ni domingos)
+            $('input[name="FechaConsulta"]').on('change', function () {
+                var selectedDate = new Date(this.value + 'T00:00:00');
+                var dayOfWeek = selectedDate.getDay();
+
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    // Mostrar modal en lugar de alert
+                    var modal = new bootstrap.Modal(document.getElementById('modalFechaInvalida'));
+                    modal.show();
+                    this.value = '';
+                }
+            });
+
+            // Validación de horario
+            $('input[name="HI"]').on('change', function () {
+                var horaInicio = this.value;
+                var horaValor = parseInt(horaInicio.replace(':', ''));
+
+                if (horaValor < 800 || horaValor > 1700) {
+                    // Mostrar modal en lugar de alert
+                    var modal = new bootstrap.Modal(document.getElementById('modalHorarioInvalido'));
+                    modal.show();
+                }
+            });
+        });
+    </script>
+}

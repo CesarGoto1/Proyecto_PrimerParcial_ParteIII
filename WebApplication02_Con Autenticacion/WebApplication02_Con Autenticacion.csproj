@@ -171,6 +171,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AgendarConsultasController.cs" />
     <Compile Include="Controllers\consultasController.cs" />
     <Compile Include="Controllers\especialidadesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -199,6 +200,7 @@
     <Compile Include="Models\consultas.cs">
       <DependentUpon>ProyectoVeris_MVC_BD_ADO.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ConsultasPartial.cs" />
     <Compile Include="Models\especialidades.cs">
       <DependentUpon>ProyectoVeris_MVC_BD_ADO.tt</DependentUpon>
     </Compile>
@@ -381,6 +383,11 @@
     <Content Include="Views\pacientes\Foto_Paciente.cshtml" />
     <Content Include="Views\medicos\Foto_Medico.cshtml" />
     <Content Include="Views\pacientes\AgendarConsultaMedica.cshtml" />
+    <Content Include="Views\AgendarCitas\Index.cshtml" />
+    <Content Include="Views\AgendarCitas\Create.cshtml" />
+    <Content Include="Views\AgendarCitas\Details.cshtml" />
+    <Content Include="Views\AgendarCitas\Delete.cshtml" />
+    <Content Include="Views\AgendarCitas\Edit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

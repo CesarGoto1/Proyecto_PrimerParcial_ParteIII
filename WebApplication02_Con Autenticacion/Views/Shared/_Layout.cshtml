@@ -43,7 +43,7 @@
                     else if (isPatient)
                     {
                         <li>@Html.ActionLink("Pacientes", "Index", "pacientes", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Agendar cita médica", "AgendarConsultaMedica", "pacientes", new { area = "" }, new { @class = "nav-link text-light" })</li>
+                        <li>@Html.ActionLink("Agendar cita médica", "Index", "AgendarCitas", new { area = "" }, new { @class = "nav-link text-light" })</li>
                         <li>@Html.ActionLink("Mis consultas", "Index", "consultas", new { area = "" }, new { @class = "nav-link text-light" })</li>
                         <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link text-light" })</li>
                     }

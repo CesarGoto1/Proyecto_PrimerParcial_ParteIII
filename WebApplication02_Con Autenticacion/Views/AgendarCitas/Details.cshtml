@@ -1,0 +1,76 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.consultas
+
+@{
+    ViewBag.Title = "Detalles de Cita Médica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-info-circle text-info"></i> Detalles de la Cita Médica
+    </h2>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body">
+            <h4 class="card-title text-center mb-4">Información de la Cita</h4>
+
+            <dl class="row">
+                <dt class="col-sm-4">
+                    <i class="bi bi-calendar-date"></i> Fecha de Consulta:
+                </dt>
+                <dd class="col-sm-8">
+                    <strong>@Model.FechaConsulta.ToString("dddd, dd MMMM yyyy")</strong>
+                    <br /><small class="text-muted">Año: @Model.Anio | Semana: @Model.NumeroSemana</small>
+                </dd>
+
+                <dt class="col-sm-4">
+                    <i class="bi bi-calendar-week"></i> Día de la Semana:
+                </dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-info">@Model.NombreDiaSemana</span>
+                </dd>
+
+                <dt class="col-sm-4">
+                    <i class="bi bi-clock"></i> Horario:
+                </dt>
+                <dd class="col-sm-8">
+                    <strong>@Model.HI.ToString(@"hh\:mm")</strong> - <strong>@Model.HF.ToString(@"hh\:mm")</strong>
+                    <br />@Model.FranjaHoraria
+                </dd>
+
+                <dt class="col-sm-4">
+                    <i class="bi bi-person-badge"></i> Médico:
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.medicos.Nombre)
+                </dd>
+
+                <dt class="col-sm-4">
+                    <i class="bi bi-person"></i> Paciente:
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.pacientes.Nombre)
+                </dd>
+
+                <dt class="col-sm-4">
+                    <i class="bi bi-journal-text"></i> Diagnóstico/Motivo:
+                </dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrEmpty(Model.Diagnostico))
+                    {
+                        @Model.Diagnostico
+                    }
+                    else
+                    {
+                        <em class="text-muted">Sin especificar</em>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink("Editar", "Edit", new { id = Model.IdConsulta }, new { @class = "btn btn-warning me-2" })
+        @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

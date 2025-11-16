@@ -1,0 +1,78 @@
+﻿@model WebApplication02_Con_Autenticacion.Models.consultas
+
+@{
+    ViewBag.Title = "Editar Cita Médica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-pencil-square text-warning"></i> Editar Cita Médica
+    </h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.IdConsulta)
+
+        <div class="form-panel">
+            <h4>Datos de la Cita</h4>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdMedico, "Médico:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownList("IdMedico", (SelectList)ViewBag.IdMedico, "-- Seleccione un médico --", new { @class = "form-control select-arrow", disabled = ViewBag.MedicoFixed })
+                    @Html.ValidationMessageFor(model => model.IdMedico, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdPaciente, "Paciente:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.DropDownList("IdPaciente", (SelectList)ViewBag.IdPaciente, "-- Seleccione un paciente --", new { @class = "form-control select-arrow", disabled = ViewBag.PacienteFixed })
+                    @Html.ValidationMessageFor(model => model.IdPaciente, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaConsulta, "Fecha de Consulta:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.FechaConsulta, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", min = "2000-01-01", max = "2030-12-31" })
+                    @Html.ValidationMessageFor(model => model.FechaConsulta, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.HI, "Hora de Inicio:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextBoxFor(model => model.HI, new { @class = "form-control", type = "time" })
+                    @Html.ValidationMessageFor(model => model.HI, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Diagnostico, "Motivo de Consulta:", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.TextAreaFor(model => model.Diagnostico, 4, 60, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Diagnostico, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group text-center mt-4">
+                <div class="col-md-offset-2">
+                    <input type="submit" value="Actualizar Cita" class="btn btn-warning px-4 me-2" />
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-dark px-4" })
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="text-center" style="width:100%; margin-top:20px;">
+        @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
